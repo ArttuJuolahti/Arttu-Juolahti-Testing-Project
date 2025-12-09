@@ -1,0 +1,84 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+
+Documentation	Project Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+
+Pre Condition	Open Browser, user is logged in to GitLab
+Post Condition	Close All Browsers
+Tags	Project, TS-3-Register
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+
+ProjectNewUrl= https://gitlab.com/projects/new
+TemplateProjectUrl_View= https://gitlab.com/user_slug/project_slug
+
+ProjectName= First project
+TemplateProjectName= Template project
+UpdatedTemplateProjectName= Updated template project
+
+Empty=
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+Create new Project 
+    Navigate To Project New Page      	ProjectNewUrl
+    Select Create Blank Project Option
+    Input Project Name               	 ProjectName
+    slect Project user
+    Select Project Visibility As Private
+    Submit Create Project
+    Verify Page Should Contain        Project 'First project' was successfully created.
+ 
+
+ Create Template Project
+    Navigate To Project New Page      ProjectNewUrl
+    Select Create From Template Option
+    Select First Available Template
+    Input Project Name                TemplateProjectName
+    Select Project user
+    Select Project Visibility As Private
+    Submit Create Project
+    Verify Page Should Contain        The project was successfully imported
+
+
+Update Name Of Template Project
+    Navigate To Template Project Page    TemplateProjectUrl_View
+    Open Project Settings General Settings
+    Input New Project Name               UpdatedTemplateProjectName
+    Save Project Settings
+    Verify Page Should Contain           Project 'UpdatedTemplateProjectName' was successfully updated.
+
+
+Delete Template Project
+    Navigate To Template Project Page TemplateProjectUrl_View
+    Open Project Settings
+    Scroll To Advanced Settings
+    Click Delete Button
+    Confirm By Typing Project Path
+	confirm Yes, delete project
+    Verify Page Should Contain   This project is pending deletion, and will be deleted on date..
+
+
+# Negative Test examples are below 
+
+	Create a blank project with the previous same name
+
+Create A Blank Project With The Previous Same Name
+    Navigate To Project New Page      ProjectNewUrl
+    Select Blank Project Option
+    Input Project Name                ProjectName
+    Select Project User
+    Select Project Visibility As Private
+    Submit Create Project
+    Verify Page Should Contain   Project namespace name has already been taken
+    Verify Page Should Contain   Name has already been taken
+    Verify Page Should Contain   Path has already been taken

@@ -1,0 +1,62 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation	Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+Pre Condition	Open Browser, user is logged in to GitLab, project has been created by the user
+Post Condition	Close All Browsers
+Tags	Issue, TS-4-Register
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+IssueListUrl= https://gitlab.com/user_slug/project_slug/-/issues
+NewIssueUrl= https://gitlab.com/user_slug/project_slug/-/issues/new
+
+IssueTitle0= First test issue
+UpdatedIssueTitle= Updated first test issue
+IssueDescription= Test Issue
+IssueNumberFirst= 2 
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+Create Issue
+    Navigate To Issue List 	       IssueListUrl
+    Click New item Button
+    Input Issue Title              IssueTitle0
+    Input Issue Description        IssueDescription
+    Submit Create Issue Form
+    Verify Page Should Contain     IssueTitle0
+    Verify IssueTitle0 Is Visible In Issue List
+
+Update Name Of Issue
+    Navigate To Issue List Page    IssueListUrl
+    Open Issue From List           IssueTitle0
+    Click Edit Button
+    Input Issue Title              UpdatedIssueTitle
+    Submit Save Issue Changes
+    Verify Issue List Shows        UpdatedIssueTitle
+
+Create Second Issue With Previous Updated Name
+    Navigate To Issue List Page    IssueListUrl
+    Click New ITem Button
+    Input Issue Title              UpdatedIssueTitle
+    Input Issue Description        IssueDescription
+    Submit Create Issue Form
+    Navigate To Issue List Page    IssueListUrl
+    Verify Page Should Contain     UpdatedIssueTitle
+    Verify That At Least Two Issues With Title UpdatedIssueTitle Are Visible In Issue List
+
+Delete First Issue
+    Navigate To Issue List Page    IssueListUrl
+    Open Issue From List           UpdatedIssueTitle
+    Click More Actions Three Dots
+    Select Delete Issue From Issue
+    Confirm Delete Issue
+    Verify User Returns To         IssueListUrl
+    Verify Deleted Issue Is No Longer Visible In Issue List

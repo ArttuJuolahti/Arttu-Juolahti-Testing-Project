@@ -1,0 +1,99 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+ 
+
+Documentation	User Registration Test scenario with verification, valid and invalid credentials.
+
+Pre Condition	Open Browser, unregistered email
+Post Condition	Close All Browsers
+Tags Register, TS-2-Register
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+
+RegisterUrl= https://gitlab.com/users/sign_up
+FirstName= Arttu
+LastName= Juolahti
+UserName= XYZ
+Email= arttu.juolahti@student.laurea.fi
+Password= *****************
+Invalid_Email= arttu.juolahti.student.laurea.fi
+Empty= 
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+
+# Positive Test examples
+
+
+	Register User With Valid Username And Password
+
+    Navigate To Register Page    RegisterUrl
+		Complete Recaptcha If Visible
+    	Input First Name             FirstName
+    	Input Last Name              LastName
+    	Input Username               UserName
+    	Input Email                  Email
+    	Input Password               Password
+    	Complete Recaptcha If Visible
+    	Submit Register Form
+    	Verify Page Should Contain   confirmation or onboarding page
+
+# Negative Test examples 
+
+	Register User With Same Above Username
+    	Navigate To Register Page    RegisterUrl
+		Complete Recaptcha If Visible
+    	Input First Name             FirstName
+    	Input Last Name              LastName
+    	Input Username               UserName
+    	Input Email                  Email
+    	Input Password               Password
+    	Complete Recaptcha If Visible
+    	Submit Register Form
+    	Verify Page Should Contain   error that username and email has already been taken
+
+	Register User With Empty Password
+    	Navigate To Register Page    RegisterUrl
+		Complete Recaptcha If Visible
+    	Input First Name             FirstName
+    	Input Last Name              LastName
+    	Input Username               UserName
+    	Input Email                  Email
+    	Input Password               Empty
+    	Complete Recaptcha If Visible
+    	Submit Register Form
+    	Verify That password requirements turn red pointing bad password
+
+	Register User With Invalid Email
+    	Navigate To Register Page    RegisterUrl
+		Complete Recaptcha If Visible
+    	Input First Name             FirstName
+    	Input Last Name              LastName
+    	Input Username               UserName
+    	Input Email                  Invalid_Email
+    	Input Password               Password
+    	Submit Register Form
+    	Verify That Error message should show Please provide a valid email address.
+
+	Register User Without Recaptcha
+    	Navigate To Register Page    RegisterUrl
+    	When Recaptcha challenge is displayed do not complete it
+    	Try To Continue To Registration Form Or Reload Page
+    	Verify That registration form is not shown
+
+
+
+	Register user with same above username,
+		...empty password,
+		...invalid email,
+		...Without recaptcha,
+
+
